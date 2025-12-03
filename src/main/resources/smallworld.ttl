@@ -1,0 +1,238 @@
+@prefix ex:      <http://example.org/smallworld#> .
+@prefix sch:     <http://example.org/scholarpedia#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+
+ex:Thing
+    a          rdfs:Class ;
+    rdfs:label "Thing"@en .
+
+ex:Article
+    a               rdfs:Class ;
+    rdfs:subClassOf ex:Thing ;
+    rdfs:label      "Article"@en .
+
+ex:Person
+    a               rdfs:Class ;
+    rdfs:subClassOf ex:Thing ;
+    rdfs:label      "Person"@en .
+
+ex:Institution
+    a               rdfs:Class ;
+    rdfs:subClassOf ex:Thing ;
+    rdfs:label      "Institution"@en .
+
+ex:Model
+    a               rdfs:Class ;
+    rdfs:subClassOf ex:Thing ;
+    rdfs:label      "Network Model"@en .
+
+ex:Metric
+    a               rdfs:Class ;
+    rdfs:subClassOf ex:Thing ;
+    rdfs:label      "Metric"@en .
+
+ex:Figure
+    a               rdfs:Class ;
+    rdfs:subClassOf ex:Thing ;
+    rdfs:label      "Figure"@en .
+
+ex:Reference
+    a               rdfs:Class ;
+    rdfs:subClassOf ex:Thing ;
+    rdfs:label      "Reference"@en .
+
+ex:Domain
+    a               rdfs:Class ;
+    rdfs:subClassOf ex:Thing ;
+    rdfs:label      "Application Domain"@en .
+
+ex:hasAuthor
+    a           owl:ObjectProperty ;
+    rdfs:domain ex:Article ;
+    rdfs:range  ex:Person .
+
+ex:curatedBy
+    a           owl:ObjectProperty ;
+    rdfs:domain ex:Article ;
+    rdfs:range  ex:Person .
+
+ex:affiliatedWith
+    a           owl:ObjectProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range  ex:Institution .
+
+ex:hasModel
+    a           owl:ObjectProperty ;
+    rdfs:domain ex:Article ;
+    rdfs:range  ex:Model .
+
+ex:hasMetric
+    a           owl:ObjectProperty ;
+    rdfs:domain ex:Article ;
+    rdfs:range  ex:Metric .
+
+ex:hasFigure
+    a           owl:ObjectProperty ;
+    rdfs:domain ex:Article ;
+    rdfs:range  ex:Figure .
+
+ex:cites
+    a           owl:ObjectProperty ;
+    rdfs:domain ex:Article ;
+    rdfs:range  ex:Reference .
+
+ex:hasDomain
+    a           owl:ObjectProperty ;
+    rdfs:domain ex:Article ;
+    rdfs:range  ex:Domain .
+
+ex:relatedTo
+    a           owl:ObjectProperty ;
+    rdfs:domain ex:Model ;
+    rdfs:range  ex:Model .
+
+ex:definedIn
+    a           owl:ObjectProperty ;
+    rdfs:domain ex:Model ;
+    rdfs:range  ex:Reference .
+
+ex:symbol
+    a           owl:DatatypeProperty ;
+    rdfs:domain ex:Metric ;
+    rdfs:range  xsd:string .
+
+ex:numericValue
+    a           owl:DatatypeProperty ;
+    rdfs:domain ex:Metric ;
+    rdfs:range  xsd:decimal .
+
+ex:caption
+    a           owl:DatatypeProperty ;
+    rdfs:domain ex:Figure ;
+    rdfs:range  xsd:string .
+
+ex:src
+    a           owl:DatatypeProperty ;
+    rdfs:domain ex:Figure ;
+    rdfs:range  xsd:anyURI .
+
+ex:year
+    a           owl:DatatypeProperty ;
+    rdfs:domain ex:Reference ;
+    rdfs:range  xsd:gYear .
+
+ex:doi
+    a           owl:DatatypeProperty ;
+    rdfs:domain ex:Reference ;
+    rdfs:range  xsd:string .
+
+ex:shortName
+    a           owl:DatatypeProperty ;
+    rdfs:domain ex:Model ;
+    rdfs:range  xsd:string .
+
+ex:probSymbol
+    a           owl:DatatypeProperty ;
+    rdfs:domain ex:Model ;
+    rdfs:range  xsd:string .
+
+
+ex:SmallWorldArticle
+    a                   ex:Article ;
+    dcterms:title       "Small-world network"@en ;
+    dcterms:identifier  <http://www.scholarpedia.org/article/Small-world_network> ;
+    dcterms:date        "2012-01-01"^^xsd:date ;
+    dcterms:description "Scholarpedia article on small-world networks (Porter)."@en ;
+    ex:hasAuthor        ex:MasonPorter ;
+    ex:curatedBy        ex:MasonPorter ;
+    ex:hasModel         ex:WS_Model, ex:NW_Model ;
+    ex:hasMetric        ex:Metric_C, ex:Metric_L ;
+    ex:hasFigure        ex:Fig1, ex:Fig2 ;
+    ex:cites            ex:Ref_WattsStrogatz1998, ex:Ref_Newman2003, ex:Ref_Newman2018 ;
+    ex:hasDomain        ex:Domain_Social, ex:Domain_Neuroscience, ex:Domain_Web .
+
+ex:MasonPorter
+    a                 ex:Person, foaf:Person ;
+    foaf:name         "Mason A. Porter" ;
+    ex:affiliatedWith ex:OxfordMath .
+
+ex:OxfordMath
+    a          ex:Institution ;
+    rdfs:label "Oxford Centre for Industrial and Applied Mathematics, University of Oxford"@en .
+
+ex:WS_Model
+    a             ex:Model ;
+    rdfs:label    "Watts–Strogatz small-world model"@en ;
+    ex:shortName  "WS" ;
+    ex:probSymbol "p" ;
+    ex:definedIn  ex:Ref_WattsStrogatz1998 ;
+    ex:relatedTo  ex:NW_Model .
+
+ex:NW_Model
+    a             ex:Model ;
+    rdfs:label    "Newman–Watts variant"@en ;
+    ex:shortName  "NW" ;
+    ex:probSymbol "p" ;
+    ex:definedIn  ex:Ref_Newman1999 ;
+    ex:relatedTo  ex:WS_Model .
+
+ex:Metric_C
+    a               ex:Metric ;
+    rdfs:label      "Clustering coefficient C"@en ;
+    ex:symbol       "C" ;
+    ex:numericValue "0.70"^^xsd:decimal .
+
+ex:Metric_L
+    a               ex:Metric ;
+    rdfs:label      "Mean geodesic distance L"@en ;
+    ex:symbol       "L" ;
+    ex:numericValue "0.30"^^xsd:decimal .
+
+ex:Fig1
+    a          ex:Figure ;
+    ex:caption "Lattice → Small-world → Random transition"@en ;
+    ex:src     <fig1.png> .
+
+ex:Fig2
+    a          ex:Figure ;
+    ex:caption "Clustering vs path length vs p"@en ;
+    ex:src     <fig2.png> .
+
+ex:Ref_WattsStrogatz1998
+    a             ex:Reference ;
+    dcterms:title "Collective dynamics of 'small-world' networks"@en ;
+    ex:year       "1998"^^xsd:gYear ;
+    ex:doi        "10.1038/30918" .
+
+ex:Ref_Newman1999
+    a             ex:Reference ;
+    dcterms:title "Scaling and percolation in the small-world network model"@en ;
+    ex:year       "1999"^^xsd:gYear ;
+    ex:doi        "10.1103/PhysLettA.263.341" .
+
+ex:Ref_Newman2003
+    a             ex:Reference ;
+    dcterms:title "The structure and function of complex networks"@en ;
+    ex:year       "2003"^^xsd:gYear .
+
+ex:Ref_Newman2018
+    a             ex:Reference ;
+    dcterms:title "Networks (2nd ed.)"@en ;
+    ex:year       "2018"^^xsd:gYear .
+
+ex:Domain_Social
+    a          ex:Domain ;
+    rdfs:label "Social networks"@en .
+
+ex:Domain_Neuroscience
+    a          ex:Domain ;
+    rdfs:label "Neuroscience"@en .
+
+ex:Domain_Web
+    a          ex:Domain ;
+    rdfs:label "The Web"@en .
